@@ -4,7 +4,6 @@
 #include "Vector2D.h"
 #include <string>
 #include <SFML/Graphics.hpp>
-#include <windows.h>
 
 #define MAXIMUM_DISTANCE_FROM_CAMERA_TO_PLAYER 175.0f
 
@@ -106,7 +105,7 @@ namespace Manager
         GraphicManager(const string name = "The Game", const Vector2D<unsigned int> window_size = Vector2D<unsigned int>(1600u, 800u));
         ~GraphicManager();
 
-        //Ooerações com Janela
+        //Ooeraï¿½ï¿½es com Janela
         bool isOpen();
         bool pollEvent();
         void setView(); //Colocar a Camera na Janela
@@ -128,7 +127,7 @@ namespace Manager
         const VF getSizeWindow() const;
         const VF getSizeView() const;
 
-        //Operações com a Camera(View) da Janela
+        //Operaï¿½ï¿½es com a Camera(View) da Janela
         void Centralize(const float x1, const float y1, const float x2, const float y2);
         void Centralize(const VF v1, const VF v2);
         void Centralize(const float x, const float y);
@@ -165,7 +164,7 @@ namespace Manager
         void removeTexture();
         void putTexture();
 
-        //Métodos Dedicados ao Body de Corações
+        //Mï¿½todos Dedicados ao Body de Coraï¿½ï¿½es
         void setPositionLife01();
         void setSizeLife01(const Vector2D< float> v);
         void setSizeLife01(const  float x, const  float y);
@@ -176,7 +175,7 @@ namespace Manager
         void moveLife01(const VF v);
         void moveLife01(const float x, const float y);
 
-        //Métodos Dedicados ao Body de Corações
+        //Mï¿½todos Dedicados ao Body de Coraï¿½ï¿½es
         void setPositionLife02();
         void setSizeLife02(const Vector2D< float> v);
         void setSizeLife02(const  float x, const  float y);
@@ -187,7 +186,7 @@ namespace Manager
         void moveLife02(const VF v);
         void moveLife02(const float x, const float y);
 
-        //MÉTODOS DO CORPO SERA DICIOANDO NO MAP MENU
+        //Mï¿½TODOS DO CORPO SERA DICIOANDO NO MAP MENU
         Body* getMap(const string key);
         const bool ThereIsThisKey(const string key);
         void AdicionarBotaoNoMenu(const string key, const string texture, const VF position, const VF sizeB);
@@ -197,7 +196,7 @@ namespace Manager
         void DrawMap(const string key);
         void DrawMapBotao(const string key, const bool active);
 
-        //MÉTODOS DO CORPO DENTRO DA ESTRUTURA MAP
+        //Mï¿½TODOS DO CORPO DENTRO DA ESTRUTURA MAP
         void addBody(const string key);
         void setPosition(const string key, const VF position);
         void setPosition(const string key, const float x, const float y);

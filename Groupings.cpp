@@ -1,6 +1,6 @@
 #include "Groupings.h"
 
-///MÉTODOS DA CLASSE LISTA DE ENTIDADES
+///Mï¿½TODOS DA CLASSE LISTA DE ENTIDADES
 
 Groupings::ListaEntidade::ListaEntidade():
     lista()
@@ -29,7 +29,7 @@ void Groupings::ListaEntidade::limpar()
 
 void Groupings::ListaEntidade::Draw()
 {
-    for(register list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
+    for(list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
     {
         (*it)->Update();
         (*it)->Draw();
@@ -38,7 +38,7 @@ void Groupings::ListaEntidade::Draw()
 
 const bool Groupings::ListaEntidade::eliminarInimigo(ent::cha::ini::Enemy* i)
 {
-    for(register list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
+    for(list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
     {
         if(i == (*it))
         {
@@ -51,7 +51,7 @@ const bool Groupings::ListaEntidade::eliminarInimigo(ent::cha::ini::Enemy* i)
 
 const bool Groupings::ListaEntidade::eliminatePlayer(ent::cha::jog::Player* p)
 {
-    for(register list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
+    for(list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
     {
         if(p == (*it))
         {
@@ -66,7 +66,7 @@ void Groupings::ListaEntidade::Draw(const Vector2D<float>& p1)
 {
     float xe = p1.x - 2100.0f;
     float xd = p1.x + 2100.0f;
-    for(register list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
+    for(list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
     {
         if( (*it)->getPosition().x > xe && (*it)->getPosition().x < xd)
         {
@@ -83,7 +83,7 @@ void Groupings::ListaEntidade::Draw(const Vector2D<float>& p1, const Vector2D<fl
     xd = xe;
     xe -= 2100.0f;
     xd += 2100.0f;
-    for(register list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
+    for(list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
     {
         if( (*it)->getPosition().x > xe &&  (*it)->getPosition().x < xd )
         {
@@ -95,7 +95,7 @@ void Groupings::ListaEntidade::Draw(const Vector2D<float>& p1, const Vector2D<fl
 
 void Groupings::ListaEntidade::DrawPause(const Vector2D<float>& v)
 {
-    for(register auto it = lista.begin(); it != lista.end(); ++it)//C++ 11
+    for(auto it = lista.begin(); it != lista.end(); ++it)//C++ 11
     {
         (*it)->DrawPause();
     }
@@ -103,7 +103,7 @@ void Groupings::ListaEntidade::DrawPause(const Vector2D<float>& v)
 
 void Groupings::ListaEntidade::putTexture()
 {
-    for(register list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
+    for(list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
     {
         (*it)->setTexture((*it)->getTexture());
     }
@@ -111,7 +111,7 @@ void Groupings::ListaEntidade::putTexture()
 
 void Groupings::ListaEntidade::removeTexture()
 {
-    for(register list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
+    for(list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
     {
         ent::Entity::getGraphicManager()->removeTexture((*it)->getKey());
     }
@@ -119,18 +119,18 @@ void Groupings::ListaEntidade::removeTexture()
 
 void Groupings::ListaEntidade::savegame(const string name)
 {
-    string aux = name + ".dat";//extensão do tipo do arquivo
+    string aux = name + ".dat";//extensï¿½o do tipo do arquivo
     ofstream out;
     out.open(aux, ios::out);
     if(!out)
     {
         cerr << "Error: arquivo de save falhou" << endl;
         fflush(stdin);
-        Sleep(3000); //cooldown
+        //Sleep(3000); //cooldown
         return;
     }
 
-    for(register list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
+    for(list<ent::Entity*>::iterator it = lista.begin(); it != lista.end(); ++it)
     {
         out << (*it)->getID() << " " << (*it)->getLifePoints()<< " " << (*it)->getPosition().x << " ";
         out << (*it)->getPosition().y << " "<< (*it)->getVelocidade().x << " " << (*it)->getVelocidade().y << " ";
@@ -174,7 +174,7 @@ void Groupings::VectorInimigo::eliminarInimigo(const unsigned long int indice)
     {
         delete(vetor[indice]);
         it = vetor.begin();
-        for(register unsigned long int i = 0lu; i < getSize(); i++)
+        for(unsigned long int i = 0lu; i < getSize(); i++)
         {
             if(i == indice)
             {
@@ -188,7 +188,7 @@ void Groupings::VectorInimigo::eliminarInimigo(const unsigned long int indice)
 
 void Groupings::VectorInimigo::limpar()
 {
-    for(register unsigned long int i = 0; i < vetor.size(); i++)
+    for(unsigned long int i = 0; i < vetor.size(); i++)
     {
         delete (vetor[i]);
     }

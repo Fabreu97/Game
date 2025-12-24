@@ -30,14 +30,14 @@ Game::~Game()
 
 void Game::Executar()
 {
-    //g->setFramerateLimit(120lu);
+    g->setFramerateLimit(120lu);
     bool tex = true;
     float time = 0.0f;
     while(g->isOpen())
     {
         g->set_Delta_Time();
         time += g->get_Delta_Time();
-        //cout << "Time: " << g->get_Delta_Time() << endl;
+        cout << "Time: " << g->get_Delta_Time() << endl;
         while(g->pollEvent())
         {
             if(g->closed())

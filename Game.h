@@ -1,5 +1,5 @@
-#ifndef INCLUDED_JOGO_H
-#define INCLUDED_JOGO_H
+#ifndef INCLUDED_GAME_H
+#define INCLUDED_GAME_H
 
 #define TAMANHO_DO_JOGADOR_X 84.0f
 #define TAMANHO_DO_JOGADOR_Y 120.0f
@@ -32,4 +32,4 @@ public:
 
 };
 
-#endif // INCLUDED_JOGO_H
+#endif // INCLUDED_GAME_H
